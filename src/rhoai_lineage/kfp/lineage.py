@@ -115,10 +115,12 @@ class kfp_lineage:
         outputs: Optional[List[DatasetSpec]] = None,
         url: Optional[str] = None,
         namespace: Optional[str] = None,
+        run_facets: Optional[Dict[str, Any]] = None,
     ) -> None:
         self._job_name = job_name
         self._raw_inputs = inputs or []
         self._raw_outputs = outputs or []
+        self._extra_run_facets = run_facets or {}
 
         ol_url = url or os.environ.get("OPENLINEAGE_URL", "")
         ol_namespace = namespace or os.environ.get("OPENLINEAGE_NAMESPACE", "default")
@@ -140,7 +142,7 @@ class kfp_lineage:
 
         self._parent_facet = build_parent_run_facet()
 
-        run_facets: Dict[str, Any] = {}
+        run_facets: Dict[str, Any] = dict(self._extra_run_facets)
         if self._parent_facet:
             run_facets["parent"] = self._parent_facet
 
@@ -173,7 +175,7 @@ class kfp_lineage:
             + self._run._extra_inputs
         )
 
-        run_facets: Dict[str, Any] = {}
+        run_facets: Dict[str, Any] = dict(self._extra_run_facets)
         if self._parent_facet:
             run_facets["parent"] = self._parent_facet
 
