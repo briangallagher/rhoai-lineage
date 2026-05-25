@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhoai-lineage"
+version = "0.1.0"
+description = "OpenLineage lineage library for RHOAI pipelines"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "RHOAI Platform Team"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = ["openlineage", "openshift-ai", "rhoai", "mlflow", "lineage", "data-lineage"]
+
+dependencies = [
+    "openlineage-python>=1.0.0",
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+mlflow = ["mlflow>=2.0.0"]
+kfp = ["kfp>=2.0.0"]
+all = ["rhoai-lineage[mlflow,kfp]"]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4.0",
+]
+
+[project.entry-points."mlflow.tracking_store"]
+openlineage = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+"openlineage+http" = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+"openlineage+https" = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+"openlineage+postgresql" = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+"openlineage+mysql" = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+"openlineage+sqlite" = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+"openlineage+file" = "rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rhoai_lineage"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

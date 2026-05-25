@@ -1,0 +1,8 @@
+[mlflow.tracking_store]
+openlineage = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
+openlineage+file = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
+openlineage+http = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
+openlineage+https = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
+openlineage+mysql = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
+openlineage+postgresql = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
+openlineage+sqlite = rhoai_lineage.mlflow.tracking_store:OpenLineageTrackingStore
